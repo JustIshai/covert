@@ -1,4 +1,3 @@
-
 name: Convert Luau to RBXL
 
 on:
@@ -20,13 +19,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
       - name: Install Rojo
-        run: |
-          cargo install rojo --locked
+        run: cargo install rojo --locked
+
+      - name: Convert Luau files
+        run: python convert.py
 
       - name: Build Roblox place
-        run: |
-          rojo build default.project.json -o covert.rbxl
+        run: rojo build default.project.json -o covert.rbxl
 
       - name: Upload RBXL
         uses: actions/upload-artifact@v4
