@@ -1,0 +1,35 @@
+
+name: Convert Luau to RBXL
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Rojo
+        run: |
+          cargo install rojo --locked
+
+      - name: Build Roblox place
+        run: |
+          rojo build default.project.json -o covert.rbxl
+
+      - name: Upload RBXL
+        uses: actions/upload-artifact@v4
+        with:
+          name: Covert-RBXL
+          path: covert.rbxl
