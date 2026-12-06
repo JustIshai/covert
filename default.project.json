@@ -4,37 +4,37 @@
   "tree": {
     "$className": "DataModel",
     "ServerScriptService": {
-      "$path": "src/ServerScriptService"
+      "$path": "build_src/ServerScriptService"
     },
     "ReplicatedStorage": {
-      "$path": "src/ReplicatedStorage"
+      "$path": "build_src/ReplicatedStorage"
     },
     "ServerStorage": {
-      "$path": "src/ServerStorage"
+      "$path": "build_src/ServerStorage"
     },
     "StarterGui": {
-      "$path": "src/StarterGui"
+      "$path": "build_src/StarterGui"
     },
     "StarterPack": {
-      "$path": "src/StarterPack"
+      "$path": "build_src/StarterPack"
     },
     "StarterPlayer": {
       "$className": "StarterPlayer",
       "StarterPlayerScripts": {
-        "$path": "src/StarterPlayer/StarterPlayerScripts"
+        "$path": "build_src/StarterPlayer/StarterPlayerScripts"
       },
       "StarterCharacterScripts": {
-        "$path": "src/StarterPlayer/StarterCharacterScripts"
+        "$path": "build_src/StarterPlayer/StarterCharacterScripts"
       }
     },
     "Workspace": {
-      "$path": "src/Workspace"
+      "$path": "build_src/Workspace"
     },
     "Lighting": {
-      "$path": "src/Lighting"
+      "$path": "build_src/Lighting"
     },
     "SoundService": {
-      "$path": "src/SoundService"
+      "$path": "build_src/SoundService"
     }
   }
 }
