@@ -1,53 +1,45 @@
 
-import os
-import shutil
+import json
+from pathlib import Path
 
-SOURCE = "src"
-OUTPUT = "build_src"
+ROOT = Path(__file__).parent
+PROJECT = ROOT / "default.project.json"
 
-if os.path.exists(OUTPUT):
-    shutil.rmtree(OUTPUT)
-
-os.makedirs(OUTPUT)
-
-SERVICES = [
-    "ServerScriptService",
-    "ReplicatedStorage",
-    "ServerStorage",
-    "StarterGui",
-    "StarterPack",
-    "StarterPlayer/StarterPlayerScripts",
-    "StarterPlayer/StarterCharacterScripts",
-    "Workspace",
-    "Lighting",
-    "SoundService"
+SYNC_RULES = [
+    {
+        "pattern": "*.server.luau",
+        "use": "serverScript",
+        "suffix": ".server.luau"
+    },
+    {
+        "pattern": "*.client.luau",
+        "use": "moduleScript",
+        "suffix": ".client.luau"
+    },
+    {
+        "pattern": "*.local.luau",
+        "use": "clientScript",
+        "suffix": ".local.luau"
+    }
 ]
 
-for service in SERVICES:
-    os.makedirs(os.path.join(OUTPUT, service), exist_ok=True)
+def main():
+    if not PROJECT.exists():
+        print("ERROR: default.project.json not found!")
+        return
 
-if os.path.exists(SOURCE):
-    for root, dirs, files in os.walk(SOURCE):
-        for filename in files:
-            old_path = os.path.join(root, filename)
-            relative = os.path.relpath(old_path, SOURCE)
+    with PROJECT.open("r", encoding="utf-8") as f:
+        config = json.load(f)
 
-            if filename.endswith(".script.luau"):
-                new_name = filename[:-len(".script.luau")] + ".server.luau"
-            elif filename.endswith(".local.luau"):
-                new_name = filename[:-len(".local.luau")] + ".client.luau"
-            elif filename.endswith(".module.luau"):
-                new_name = filename[:-len(".module.luau")] + ".luau"
-            else:
-                new_name = filename
+    config["syncRules"] = SYNC_RULES
 
-            destination = os.path.join(
-                OUTPUT,
-                os.path.dirname(relative),
-                new_name
-            )
+    with PROJECT.open("w", encoding="utf-8") as f:
+        json.dump(config, f, indent=4)
 
-            os.makedirs(os.path.dirname(destination), exist_ok=True)
-            shutil.copy2(old_path, destination)
+    print("Rojo configuration updated!")
+    print("server.luau = Script")
+    print("client.luau = ModuleScript")
+    print("local.luau = LocalScript")
 
-print("Luau conversion preparation complete!")
+if __name__ == "__main__":
+    main()
